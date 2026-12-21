@@ -15,3 +15,21 @@ const employeeSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    salary: {
+        type: Number,
+        required: true,
+        minimum: 0
+    },
+    dateOfJoining: {
+        type: Date,
+        required: true,
+        default: Date.now
+    },
+    age: {
+        type: Number,
+        required: true,
+        minimum: 18
+    },
+    timestamps: true
+});
+export default mongoose.model('Employee', employeeSchema);
